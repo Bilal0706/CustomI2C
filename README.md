@@ -6,7 +6,7 @@ A software I2C implementation between an STM and an Arduino to read the temperat
 https://github.com/user-attachments/assets/d90d9b0e-afbf-41b5-b92f-13f57f0c5ea0
 
 https://github.com/user-attachments/assets/97567d3e-7024-42fa-957d-b77126e86754
-
+Video recorded just after placing a frozen bag of peas on sensor
 
 
 
