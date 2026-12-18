@@ -1,6 +1,8 @@
 # CustomI2C
 A software I2C implementation between an STM and an Arduino to read the temperature and humidity. Uses bit-banging (GPIO pins act as a SDA, SCL) - to emulate/create a software I2C communication protocol. The STM32 is the master and the Arduino is the slave.
 
+
+
 ### Hardware
 - Arduino UNO R3
 - STM32 C071RB
@@ -16,6 +18,8 @@ STM32 is connected to a 1.8" 128x160 RGB TFT_LCD screen which displays the tempe
 
 (Readings from the sensor are given every two seconds at minimum) 
 
+
+
 ### Files I wrote
 - main.c
 - glyphs.c
@@ -23,6 +27,8 @@ STM32 is connected to a 1.8" 128x160 RGB TFT_LCD screen which displays the tempe
 
 No HAL (Hardware Abstraction Layer) library was used for the STM32. Code writes to the register bits directly. 
 Temperature and Humidity data is transferred over to the screen through a bit-banged SPI communication. The only purpose of the screen is to display the temperature and humidity and this was just the way to send that data over.
+
+
 
 ### How the I2C communication works
 
@@ -43,10 +49,14 @@ Temperature and Humidity data is transferred over to the screen through a bit-ba
 - A timer is used (TIM1 peripheral on STM32) to start an I2C transaction every 1 second. This also means the screen updates every second.
 
 
+
+
 ### Known Limitations
 - No timeout if the slave (Arduino) stops responding
 - Arduino reads >3V as High. Line is at 3.3V, which works but a level shifter to increase the voltage would be more fail-proof
 - A I2C transaction interrupt (SDA, SCL rising or falling) can interrupt a read from the sensor. A checksum is used to catch most of these bad-reads but it does not work every time. 
+
+
 
 
 ## Setup
@@ -60,6 +70,8 @@ For the STM:
 2. Copy the contents of stm32/Src and stm32/Inc into the project.
 3. Add the preprocessor symbol STM32C071xx (Project Properties → C/C++ Build → Settings → MCU GCC Compiler → Preprocessor).
 4. Build and run.
+
+
 
 ### Wiring
 
@@ -91,6 +103,8 @@ For the STM:
 | VCC, GND, LED | See your module's datasheet | |
  
 The screen's "SDA" and "SCL" labels are SPI signals, not I2C.
+
+
 
 ### Credits
 
