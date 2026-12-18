@@ -3,6 +3,13 @@ A software I2C implementation between an STM and an Arduino to read the temperat
 
 
 
+https://github.com/user-attachments/assets/d90d9b0e-afbf-41b5-b92f-13f57f0c5ea0
+
+https://github.com/user-attachments/assets/97567d3e-7024-42fa-957d-b77126e86754
+
+
+
+
 ### Hardware
 - Arduino UNO R3
 - STM32 C071RB
@@ -13,8 +20,6 @@ DHT22 sensor gives the temperature and humidity data to the Arduino.
 The Arduino then sends that data to the STM32 via my bit-banged software I2C communication protocol
 STM32 is connected to a 1.8" 128x160 RGB TFT_LCD screen which displays the temperature and humidity.
 
-
-(Temperature is given in Fahrenheit, so it is converted to Celcius before being displayed)
 
 (Readings from the sensor are given every two seconds at minimum) 
 
