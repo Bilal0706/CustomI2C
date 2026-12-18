@@ -47,3 +47,47 @@ Temperature and Humidity data is transferred over to the screen through a bit-ba
 - No timeout if the slave (Arduino) stops responding
 - Arduino reads >3V as High. Line is at 3.3V, which works but a level shifter to increase the voltage would be more fail-proof
 - A I2C transaction interrupt (SDA, SCL rising or falling) can interrupt a read from the sensor. A checksum is used to catch most of these bad-reads but it does not work every time. 
+
+
+## Setup
+
+### Building
+
+Open the sketch in /Arduino and upload it
+
+For the STM:
+1. Create an empty project for the STM32C071RB.
+2. Copy the contents of stm32/Src and stm32/Inc into the project.
+3. Add the preprocessor symbol STM32C071xx (Project Properties → C/C++ Build → Settings → MCU GCC Compiler → Preprocessor).
+4. Build and run.
+
+### Wiring
+
+**Arduino to STM32 (I2C)**
+ 
+| Arduino | STM32 | Notes |
+|---|---|---|
+| D2 (SCL) | D8 (PA9) | 4.7 kΩ pull-up to 3.3 V |
+| D3 (SDA) | D7 (PA8) | 4.7 kΩ pull-up to 3.3 V |
+| GND | GND | Common ground |
+ 
+**DHT22 to Arduino**
+ 
+| DHT22 | Arduino |
+|---|---|
+| VCC | 5 V |
+| DATA | D4, with 4.7 kΩ pull-up to 5 V |
+| GND | GND |
+ 
+**STM32 to screen**
+ 
+| Screen | STM32 pin | Board label |
+|---|---|---|
+| RESET | PB7 | D0 |
+| SCK | PB6 | D1 |
+| SDA (MOSI) | PA10 | D2 |
+| CS | PC7 | D3 |
+| DC (A0) | PB5 | D4 |
+| VCC, GND, LED | See your module's datasheet | |
+ 
+The screen's "SDA" and "SCL" labels are SPI signals, not I2C.
