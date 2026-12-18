@@ -91,3 +91,9 @@ For the STM:
 | VCC, GND, LED | See your module's datasheet | |
  
 The screen's "SDA" and "SCL" labels are SPI signals, not I2C.
+
+### Credits
+
+- STM32C0 series reference manual (rm0490)
+- DHT22 Datasheet
+- Claude to create code to write each character using functions I wrote (glyphs.c)
