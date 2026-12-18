@@ -12,6 +12,7 @@ The Arduino then sends that data to the STM32 via my bit-banged software I2C com
 STM32 is connected to a 1.8" 128x160 RGB TFT_LCD screen which displays the temperature and humidity.
 
 (Temperature is given in Fahrenheit, so it is converted to Celcius before being displayed)
+
 (Readings from the sensor are given every two seconds at minimum) 
 ### Files I wrote
 - main.c
