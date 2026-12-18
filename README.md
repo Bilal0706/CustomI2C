@@ -11,9 +11,11 @@ DHT22 sensor gives the temperature and humidity data to the Arduino.
 The Arduino then sends that data to the STM32 via my bit-banged software I2C communication protocol
 STM32 is connected to a 1.8" 128x160 RGB TFT_LCD screen which displays the temperature and humidity.
 
+
 (Temperature is given in Fahrenheit, so it is converted to Celcius before being displayed)
 
 (Readings from the sensor are given every two seconds at minimum) 
+
 ### Files I wrote
 - main.c
 - glyphs.c
@@ -23,6 +25,7 @@ No HAL (Hardware Abstraction Layer) library was used for the STM32. Code writes 
 Temperature and Humidity data is transferred over to the screen through a bit-banged SPI communication. The only purpose of the screen is to display the temperature and humidity and this was just the way to send that data over.
 
 ### How the I2C communication works
+
 1. STM32 sends a start signal. (Pulling SDA Low when SCL High)
 2. STM32 sends address + r/w byte. SDA High for 1, SDA Low for 0.
 3. Arduino acknowledges or not acknowledges the address byte.
@@ -32,7 +35,15 @@ Temperature and Humidity data is transferred over to the screen through a bit-ba
 7. STM sends a NACK (negative acknowledgment)
 8. STM sends a STOP signal
 
+(Notes)
+
 - Two bytes for temperature and two bytes for humidity.
 - If STM32 receives a NACK, it will send a STOP signal.
 - Bus runs at around ~10KHz speed (SDA and SCL are held for a minimum 50 microseconds). Arduino may also clock stretch.
-- A timer is used (TIM1 peripheral on STM32) to start an I2C transaction every 1 second. This also means the screen updates every second. 
+- A timer is used (TIM1 peripheral on STM32) to start an I2C transaction every 1 second. This also means the screen updates every second.
+
+
+### Known Limitations
+- No timeout if the slave (Arduino) stops responding
+- Arduino reads >3V as High. Line is at 3.3V, which works but a level shifter to increase the voltage would be more fail-proof
+- A I2C transaction interrupt (SDA, SCL rising or falling) can interrupt a read from the sensor. A checksum is used to catch most of these bad-reads but it does not work every time. 
