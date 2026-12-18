@@ -16,8 +16,8 @@ https://github.com/user-attachments/assets/97567d3e-7024-42fa-957d-b77126e86754
 - DHT22 Temperature/Humidity sensor
 - 1.8" 128x160 RGB TFT_LCD 
 
-DHT22 sensor gives the temperature and humidity data to the Arduino.
-The Arduino then sends that data to the STM32 via my bit-banged software I2C communication protocol
+DHT22 sensor gives the temperature and humidity data to the Arduino through its own communication process.
+The Arduino then sends that data to the STM32 via the bit-banged software I2C communication protocol
 STM32 is connected to a 1.8" 128x160 RGB TFT_LCD screen which displays the temperature and humidity.
 
 
@@ -115,4 +115,4 @@ The screen's "SDA" and "SCL" labels are SPI signals, not I2C.
 
 - STM32C0 series reference manual (rm0490)
 - DHT22 Datasheet
-- Claude to create code to write each character using functions I wrote (glyphs.c)
+- Claude for writing each character (glyphs.c) - Libraries such as: afiskon/stm32-st7735 can also be used to write strings.
